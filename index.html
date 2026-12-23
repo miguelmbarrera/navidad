@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d2c25"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Feliz Navidad</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 28C2 18 1 11 4 7s10-3 12 3c2-6 9-7 12-3s2 11-12 21z' fill='%23c4304a'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700;800&family=Kalam&family=Yeseva+One&display=swap">
+<style>html{background:#0d2c25}#espera{color:#f2f7f3;font:20px/1.5 "Alegreya Sans",system-ui,sans-serif;text-align:center;padding:42vh 30px 0}</style></head>
+<body><p id="espera">Preparando tu regalo…</p>
+<script>
+(async()=>{const e=document.getElementById('espera');
+const k=(location.hash.match(/k=([\w-]{22})/)||[])[1];
+if(!k){e.textContent='Este regalo solo se abre escaneando su código QR.';return}
+try{
+ const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ const llave=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ const abre=async n=>{for(let i=0;;i++)try{const r=await fetch('d/'+n+'.bin?v=mxzg0jvt');if(!r.ok)throw Error(r.status);const b=await r.arrayBuffer();return await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},llave,b.slice(12))}catch(x){if(i>2||x.name==='OperationError')throw x;await new Promise(r=>setTimeout(r,900))}};
+ const app=JSON.parse(new TextDecoder().decode(await abre('app'))),memo={};
+ window.REGALO={url:n=>memo[n]??=abre(app.mapa[n][0]).then(b=>URL.createObjectURL(new Blob([b],{type:app.mapa[n][1]})))};
+ const s=document.createElement('style');s.textContent=app.css;document.head.append(s);
+ document.body.innerHTML=app.html;const j=document.createElement('script');j.textContent=app.js;document.body.append(j);
+ for(const n in app.mapa)await window.REGALO.url(n);
+}catch(x){console.error(x);if(document.getElementById('espera'))e.textContent=x.name==='OperationError'?'Ese código no abre este regalo. Escanea de nuevo el QR.':'No se pudo cargar. Revisa tu internet y vuelve a abrir el QR.'}
+})()
+</script></body></html>
