@@ -11,9 +11,9 @@ if(!k){e.textContent='Este regalo solo se abre escaneando su código QR.';return
 try{
  const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const llave=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
- const abre=async n=>{for(let i=0;;i++)try{const r=await fetch('d/'+n+'.bin?v=mxzg0jvt');if(!r.ok)throw Error(r.status);const b=await r.arrayBuffer();return await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},llave,b.slice(12))}catch(x){if(i>2||x.name==='OperationError')throw x;await new Promise(r=>setTimeout(r,900))}};
+ const abre=async n=>{for(let i=0;;i++)try{const r=await fetch('d/'+n+'.bin?v=mxzgt6b6');if(!r.ok)throw Error(r.status);const b=await r.arrayBuffer();return await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},llave,b.slice(12))}catch(x){if(i>2||x.name==='OperationError')throw x;await new Promise(r=>setTimeout(r,900))}};
  const app=JSON.parse(new TextDecoder().decode(await abre('app'))),memo={};
- window.REGALO={url:n=>memo[n]??=abre(app.mapa[n][0]).then(b=>URL.createObjectURL(new Blob([b],{type:app.mapa[n][1]})))};
+ window.REGALO={tiene:n=>n in app.mapa,url:n=>memo[n]??=abre(app.mapa[n][0]).then(b=>URL.createObjectURL(new Blob([b],{type:app.mapa[n][1]})))};
  const s=document.createElement('style');s.textContent=app.css;document.head.append(s);
  document.body.innerHTML=app.html;const j=document.createElement('script');j.textContent=app.js;document.body.append(j);
  for(const n in app.mapa)await window.REGALO.url(n);
